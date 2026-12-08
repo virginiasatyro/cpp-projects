@@ -6,7 +6,7 @@
 #include <iostream>
 
 #define OLC_PGE_APPLICATION
-#include "../game-engine-projects/commonlib/olcPixelGameEngine.h"
+#include "../../game-engine-projects/commonlib/olcPixelGameEngine.h"
 
 class DireWolf : public olc::PixelGameEngine
 {

@@ -8,7 +8,7 @@ This project implements an interactive A* pathfinding visualizer using `olcPixel
 
 <br clear="all">
 
-## [Game of Life](./src/game-of-life)
+## [Game of Life](./src/cellular-automata/game-of-life/)
 
 <img src="./images/game-of-life.gif" alt="Game of Life" align="left" hspace="16" width="20%">
 
@@ -16,7 +16,7 @@ This program implements Conway’s Game of Life using the olcPixelGameEngine: it
 
 <br clear="all">
 
-## [Langton's Ant](./src/langtons-ant/)
+## [Langton's Ant](./src/cellular-automata/langtons-ant/)
 
 <img src="./images/langton.gif" alt="Langton's Ant Animation" align="left" hspace="16" width="20%">
 
@@ -32,7 +32,7 @@ This program implements the well knwon Matrix Rain using the olcPixelGameEngine.
 
 <br clear="all">
 
-## [Maze Creator](./src/maze-creator)
+## [Maze Creator](./src/maze/maze-creator/)
 
 <img src="./images/maze-creator.gif" alt="Maze Generator Animation" align="left" hspace="16" width="20%">
 
@@ -40,7 +40,7 @@ This program implements the Recursive Backtracking (depth‑first search) algori
 
 <br clear="all">
 
-## [Maze Creator Random Prim](./src/maze-creator-random-prim/)
+## [Maze Creator Random Prim](./src/maze/maze-creator-random-prim/)
 
 <img src="./images/maze-creator-random-prim.gif" alt="Maze Generator Animation" align="left" hspace="16" width="20%">
 
@@ -48,7 +48,7 @@ This implementation uses the randomized Prim (frontier) method: it begins from a
 
 <br clear="all">
 
-## [Perlin Noise 1D](./src/perlin-noise-1d/)
+## [Perlin Noise 1D](./src/perlin-noise/1d/)
 
 <img src="./images/perlin-noise-1d.png" alt="Perlin Noise" align="left" hspace="16" width="20%">
 
@@ -56,7 +56,7 @@ This project demonstrates 1D Perlin noise by generating a random seed array, smo
 
 <br clear="all">
 
-## [Perlin Noise 2D](./src/perlin-noise-2d/)
+## [Perlin Noise 2D](./src/perlin-noise/2d/)
 
 <img src="./images/perlin-noise-2d-2.png" alt="Perlin Noise" align="left" hspace="16" width="20%">
 
@@ -81,7 +81,7 @@ This program generates a TV static effect by continuously iterating through ever
 
 <br clear="all">
 
-## [Webcam to Pixels](./src/webcam-to-pixels/)
+## [Webcam to Pixels](./src/webcam-dither/webcam-to-pixels/)
 
 <img src="./images/webcam-capture.png" alt="Webcam Capture" align="left" hspace="16" width="20%">
 
@@ -89,7 +89,7 @@ This project captures frames from the default webcam through Windows Media Found
 
 <br clear="all">
 
-## [Webcam to Pixels - Black and White](./src/webcam-to-pixels-black-and-white/)
+## [Webcam to Pixels - Black and White](./src/webcam-dither/webcam-to-pixels-black-and-white/)
 
 <img src="./images/webcam-capture-pb.png" alt="Webcam Capture - Black and White" align="left" hspace="16" width="20%">
 
@@ -97,7 +97,7 @@ This variation builds on the webcam-to-pixels pipeline but converts each sampled
 
 <br clear="all">
 
-## [Webcam to Pixels - Dither Colors](./src/webcam-to-pixels-dither-colors/)
+## [Webcam to Pixels - Dither Colors](./src/webcam-dither/dither-colors/)
 
 <img src="./images/web-cam-dither-colors.png" alt="Webcam Capture - Dither Colors" align="left" hspace="16" width="20%">
 
@@ -105,7 +105,7 @@ This variation turns the live webcam feed into a color-dithered pixel image by c
 
 <br clear="all">
 
-## [Webcam to Pixels - Dither Black and White](./src/webcam-to-pixels-dither/)
+## [Webcam to Pixels - Dither Black and White](./src/webcam-dither/dither/)
 
 <img src="./images/web-cam-dither.png" alt="Webcam Capture - Black and White" align="left" hspace="16" width="20%">
 
