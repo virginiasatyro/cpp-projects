@@ -12,7 +12,6 @@
  * Controls:
  *  - SPACE: Pause/Resume simulation
  *
- * @author Virginia Satyro
  * @date 2026
  */
 
