@@ -1,6 +1,6 @@
 # C++ Game Engine Projects
 
-## [A* Path Finder](./a-path-finder/)
+## [A* Path Finder](./src/a-path-finder/)
 
 <img src="./images/astar-path-finder.gif" alt="A* Path Finder" align="left" hspace="16" width="20%">
 
@@ -8,7 +8,7 @@ This project implements an interactive A* pathfinding visualizer using `olcPixel
 
 <br clear="all">
 
-## [Game of Life](./game-of-life)
+## [Game of Life](./src/game-of-life)
 
 <img src="./images/game-of-life.gif" alt="Game of Life" align="left" hspace="16" width="20%">
 
@@ -16,7 +16,7 @@ This program implements Conway’s Game of Life using the olcPixelGameEngine: it
 
 <br clear="all">
 
-## [Langton's Ant](./langton-ant/)
+## [Langton's Ant](./src/langtons-ant/)
 
 <img src="./images/langton.gif" alt="Langton's Ant Animation" align="left" hspace="16" width="20%">
 
@@ -24,7 +24,7 @@ This program implements Langton's Ant cellular automaton using the olcPixelGameE
 
 <br clear="all">
 
-## [Matrix Rain](./matrix-rain/)
+## [Matrix Rain](./src/matrix-rain/)
 
 <img src="./images/matrix-rain.gif" alt="Matrix Rain" align="left" hspace="16" width="20%">
 
@@ -32,7 +32,7 @@ This program implements the well knwon Matrix Rain using the olcPixelGameEngine.
 
 <br clear="all">
 
-## [Maze Creator](./maze-creator)
+## [Maze Creator](./src/maze-creator)
 
 <img src="./images/maze-creator.gif" alt="Maze Generator Animation" align="left" hspace="16" width="20%">
 
@@ -40,7 +40,7 @@ This program implements the Recursive Backtracking (depth‑first search) algori
 
 <br clear="all">
 
-## [Maze Creator Random Prim](./maze-creator-random-prim/)
+## [Maze Creator Random Prim](./src/maze-creator-random-prim/)
 
 <img src="./images/maze-creator-random-prim.gif" alt="Maze Generator Animation" align="left" hspace="16" width="20%">
 
@@ -48,7 +48,7 @@ This implementation uses the randomized Prim (frontier) method: it begins from a
 
 <br clear="all">
 
-## [Perlin Noise 1D](./perlin-noise-1d/)
+## [Perlin Noise 1D](./src/perlin-noise-1d/)
 
 <img src="./images/perlin-noise-1d.png" alt="Perlin Noise" align="left" hspace="16" width="20%">
 
@@ -56,7 +56,7 @@ This project demonstrates 1D Perlin noise by generating a random seed array, smo
 
 <br clear="all">
 
-## [Perlin Noise 2D](./perlin-noise-2d/)
+## [Perlin Noise 2D](./src/perlin-noise-2d/)
 
 <img src="./images/perlin-noise-2d-2.png" alt="Perlin Noise" align="left" hspace="16" width="20%">
 
@@ -65,7 +65,7 @@ This project extends the Perlin noise idea into 2D by generating a full noise fi
 <br clear="all">
 
 
-## [Splines](./splines/)
+## [Splines](./src/splines/)
 
 <img src="./images/splines.gif" alt="Splines" align="left" hspace="16" width="20%">
 
@@ -73,7 +73,7 @@ This program implements an interactive Catmull-Rom spline visualizer that allows
 
 <br clear="all">
 
-## [Television Crazy Pixels](./television-crazy-pixels/)
+## [Television Crazy Pixels](./src/television-crazy-pixels/)
 
 <img src="./images/television-crazy-pixels.gif" alt="Television Crazy Pixels" align="left" hspace="16" width="20%">
 
@@ -81,7 +81,7 @@ This program generates a TV static effect by continuously iterating through ever
 
 <br clear="all">
 
-## [Webcam to Pixels](./webcam-to-pixels/)
+## [Webcam to Pixels](./src/webcam-to-pixels/)
 
 <img src="./images/webcam-capture.png" alt="Webcam Capture" align="left" hspace="16" width="20%">
 
@@ -89,7 +89,7 @@ This project captures frames from the default webcam through Windows Media Found
 
 <br clear="all">
 
-## [Webcam to Pixels - Black and White](./webcam-to-pixels-black-and-white/)
+## [Webcam to Pixels - Black and White](./src/webcam-to-pixels-black-and-white/)
 
 <img src="./images/webcam-capture-pb.png" alt="Webcam Capture - Black and White" align="left" hspace="16" width="20%">
 
@@ -97,7 +97,7 @@ This variation builds on the webcam-to-pixels pipeline but converts each sampled
 
 <br clear="all">
 
-## [Webcam to Pixels - Dither Colors](./webcam-to-pixels-dither-colors/)
+## [Webcam to Pixels - Dither Colors](./src/webcam-to-pixels-dither-colors/)
 
 <img src="./images/web-cam-dither-colors.png" alt="Webcam Capture - Dither Colors" align="left" hspace="16" width="20%">
 
@@ -105,7 +105,7 @@ This variation turns the live webcam feed into a color-dithered pixel image by c
 
 <br clear="all">
 
-## [Webcam to Pixels - Dither Black and White](./webcam-to-pixels-dither/)
+## [Webcam to Pixels - Dither Black and White](./src/webcam-to-pixels-dither/)
 
 <img src="./images/web-cam-dither.png" alt="Webcam Capture - Black and White" align="left" hspace="16" width="20%">
 
