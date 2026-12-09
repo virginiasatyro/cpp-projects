@@ -14,10 +14,10 @@
 #define OLC_PGE_APPLICATION
 #include <cstdint>
 
-#include "../../../commonlib/olcPixelGameEngine.h"
+#include "../../commonlib/olcPixelGameEngine.h"
 
-constexpr int32_t SCREEN_WIDTH = 320;
-constexpr int32_t SCREEN_HEIGHT = 200;
+constexpr int32_t SCREEN_WIDTH = 128;
+constexpr int32_t SCREEN_HEIGHT = 128;
 
 constexpr int32_t NUM_STARS = 100;
 
@@ -64,26 +64,11 @@ class Example : public olc::PixelGameEngine
       // Draw stars ----------------------------------------------------------------------------
       for (int i = 0; i < NUM_STARS; i++)
       {
-        // move star
-        star[i].z -= 0.1f;
-
-        // if star has moved past the screen, reset it to the back
-        if (star[i].z <= 0)
-        {
-          star[i].x = rand() % SCREEN_WIDTH;
-          star[i].y = rand() % SCREEN_HEIGHT;
-          star[i].z = SCREEN_WIDTH;
-        }
-
-        // project 3D coordinates to 2D screen coordinates
-        float f = 128.0f / star[i].z;
-        int x = static_cast<int>(star[i].x * f + SCREEN_WIDTH / 2);
-        int y = static_cast<int>(star[i].y * f + SCREEN_HEIGHT / 2);
-
         // draw the star if it's within the screen bounds
-        if (x >= 0 && x < SCREEN_WIDTH && y >= 0 && y < SCREEN_HEIGHT)
+        if (star[i].x >= 0 && star[i].x < SCREEN_WIDTH && star[i].y >= 0 &&
+            star[i].y < SCREEN_HEIGHT)
         {
-          Draw(x, y, olc::WHITE);
+          Draw(star[i].x, star[i].y, olc::WHITE);
         }
       }
 
@@ -95,7 +80,7 @@ int main()
 {
   Example demo;
   // construct screen
-  if (demo.Construct(320, 200, 8, 8))
+  if (demo.Construct(SCREEN_WIDTH, SCREEN_HEIGHT, 4, 4))
   {
     demo.Start();
   }
