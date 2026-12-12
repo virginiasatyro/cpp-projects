@@ -13,43 +13,54 @@
 
 #define OLC_PGE_APPLICATION
 #include <cstdint>
+#include <random>
 
 #include "../../commonlib/olcPixelGameEngine.h"
 
-constexpr int32_t SCREEN_WIDTH = 128;
-constexpr int32_t SCREEN_HEIGHT = 128;
+constexpr int32_t SCREEN_WIDTH = 512;  // 128;
+constexpr int32_t SCREEN_HEIGHT = SCREEN_WIDTH;
 
-constexpr int32_t NUM_STARS = 100;
+constexpr int32_t NUM_STARS = 2000;
+constexpr float STAR_SPEED = 350.0f;  // 40.0f;  // ~40/s
 
 class Example : public olc::PixelGameEngine
 {
-  public:
-    Example()
-    {
-      sAppName = "Starfield";
-    }
-
   private:
     struct Star
     {
         float x{};
         float y{};
         float z{};
+        float pz{};
     };
 
     Star star[NUM_STARS];
 
+    // Random number generator
+    std::mt19937 rng{std::random_device{}()};
+
+    std::uniform_real_distribution<float> randomX{-SCREEN_WIDTH, SCREEN_WIDTH};
+
+    std::uniform_real_distribution<float> randomY{-SCREEN_HEIGHT, SCREEN_HEIGHT};
+
+    std::uniform_real_distribution<float> randomZ{1.0f, SCREEN_WIDTH};
+
   public:
+    Example()
+    {
+      sAppName = "Starfield";
+    }
+
     // Called once at the start, so create things here
     bool OnUserCreate() override
     {
       // initialize array os stars
-
       for (int i = 0; i < NUM_STARS; i++)
       {
-        star[i].x = rand() % SCREEN_WIDTH;
-        star[i].y = rand() % SCREEN_HEIGHT;
-        star[i].z = rand() % SCREEN_WIDTH;
+        star[i].x = randomX(rng);
+        star[i].y = randomY(rng);
+        star[i].z = randomZ(rng);
+        star[i].pz = star[i].z;
       }
 
       return true;
@@ -59,17 +70,51 @@ class Example : public olc::PixelGameEngine
     bool OnUserUpdate(float fElapsedTime) override
     {
       // clear screen / background
-      Clear(olc::VERY_DARK_BLUE);
+      Clear(olc::BLACK);
 
-      // Draw stars ----------------------------------------------------------------------------
+      std::this_thread::sleep_for(std::chrono::milliseconds(10));
+
+      // Update stars ----------------------------------------------------------------------------
       for (int i = 0; i < NUM_STARS; i++)
       {
-        // draw the star if it's within the screen bounds
-        if (star[i].x >= 0 && star[i].x < SCREEN_WIDTH && star[i].y >= 0 &&
-            star[i].y < SCREEN_HEIGHT)
+        star[i].z -= STAR_SPEED * fElapsedTime;
+
+        if (star[i].z < 1.0f)
         {
-          Draw(star[i].x, star[i].y, olc::WHITE);
+          star[i].x = randomX(rng);
+          star[i].y = randomY(rng);
+          star[i].z = SCREEN_WIDTH;
+          star[i].pz = star[i].z;
         }
+      }
+
+      // Draw stars ----------------------------------------------------------------------------
+
+      for (int i = 0; i < NUM_STARS; i++)
+      {
+        // current position
+        float sx = (star[i].x / star[i].z) * SCREEN_WIDTH + SCREEN_WIDTH / 2.0f;
+        float sy = (star[i].y / star[i].z) * SCREEN_HEIGHT + SCREEN_HEIGHT / 2.0f;
+
+        // star radius
+        float r = 4.0f * (1.0f - star[i].z / SCREEN_WIDTH);
+
+        // previous position
+        float px = (star[i].x / star[i].pz) * SCREEN_WIDTH + SCREEN_WIDTH / 2.0f;
+
+        float py = (star[i].y / star[i].pz) * SCREEN_HEIGHT + SCREEN_HEIGHT / 2.0f;
+
+        // update previous z position
+        star[i].pz = star[i].z;
+
+        // Draw movement trail
+        DrawLine(static_cast<int32_t>(px), static_cast<int32_t>(py), static_cast<int32_t>(sx),
+                 static_cast<int32_t>(sy), olc::WHITE);
+
+        // Draw star
+        int radius = std::max(1, static_cast<int>(std::ceil(r / 2.0f)));
+
+        FillCircle(static_cast<int32_t>(sx), static_cast<int32_t>(sy), radius, olc::WHITE);
       }
 
       return true;
@@ -80,7 +125,7 @@ int main()
 {
   Example demo;
   // construct screen
-  if (demo.Construct(SCREEN_WIDTH, SCREEN_HEIGHT, 4, 4))
+  if (demo.Construct(SCREEN_WIDTH, SCREEN_HEIGHT, 1, 1))
   {
     demo.Start();
   }
