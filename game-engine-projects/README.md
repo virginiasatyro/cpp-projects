@@ -73,6 +73,8 @@ This program implements an interactive Catmull-Rom spline visualizer that allows
 
 <br clear="all">
 
+## [Starfield](./src/starfield/)
+
 ## [Television Crazy Pixels](./src/television-crazy-pixels/)
 
 <img src="./images/television-crazy-pixels.gif" alt="Television Crazy Pixels" align="left" hspace="16" width="20%">

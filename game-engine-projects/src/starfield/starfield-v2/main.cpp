@@ -18,8 +18,8 @@
 constexpr int32_t SCREEN_WIDTH = 512;  // 128;
 constexpr int32_t SCREEN_HEIGHT = SCREEN_WIDTH;
 
-constexpr int32_t NUM_STARS = 5000;
-constexpr float STAR_SPEED = 200.0f;  // 40.0f;  // ~40/s
+constexpr int32_t NUM_STARS = 6000;
+constexpr float STAR_SPEED = 400.0f;  // 40.0f;  // ~40/s
 
 class Example : public olc::PixelGameEngine
 {
@@ -54,7 +54,8 @@ class Example : public olc::PixelGameEngine
         {
           star[i].x = randomX(rng);
           star[i].y = randomY(rng);
-          star[i].z = SCREEN_WIDTH;
+          // star[i].z = SCREEN_WIDTH;
+          star[i].z = randomZ(rng);
           star[i].pz = star[i].z;
         }
       }

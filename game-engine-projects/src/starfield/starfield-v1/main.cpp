@@ -53,7 +53,7 @@ class Example : public olc::PixelGameEngine
         {
           star[i].x = randomX(rng);
           star[i].y = randomY(rng);
-          star[i].z = SCREEN_WIDTH;
+          star[i].z = randomZ(rng);
           star[i].pz = star[i].z;
         }
       }
