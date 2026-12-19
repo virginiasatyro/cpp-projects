@@ -5,6 +5,9 @@
 
 #include "../../../commonlib/olcPixelGameEngine.h"
 
+constexpr int32_t VERTICES = 8;
+constexpr int32_t FACES = 6;
+
 // -------------------------
 // 3D Vector
 // -------------------------
@@ -22,17 +25,17 @@ class Cube : public olc::PixelGameEngine
 {
   private:
     // Original vertices
-    std::array<Vec3, 8> vertices = {{{-1, -1, -1},
-                                     {1, -1, -1},
-                                     {1, 1, -1},
-                                     {-1, 1, -1},
-                                     {-1, -1, 1},
-                                     {1, -1, 1},
-                                     {1, 1, 1},
-                                     {-1, 1, 1}}};
+    std::array<Vec3, VERTICES> vertices = {{{-1, -1, -1},
+                                            {1, -1, -1},
+                                            {1, 1, -1},
+                                            {-1, 1, -1},
+                                            {-1, -1, 1},
+                                            {1, -1, 1},
+                                            {1, 1, 1},
+                                            {-1, 1, 1}}};
 
     // Cube faces (counter-clockwise, outward normals)
-    std::array<std::array<int, 4>, 6> faces = {{
+    std::array<std::array<int, 4>, FACES> faces = {{
         {{0, 3, 2, 1}},  // Front
         {{4, 5, 6, 7}},  // Back
         {{0, 4, 7, 3}},  // Left
@@ -158,10 +161,10 @@ class Cube : public olc::PixelGameEngine
       // Transform vertices
       // -------------------------
 
-      std::array<Vec3, 8> transformed;
-      std::array<olc::vf2d, 8> projected;
+      std::array<Vec3, VERTICES> transformed;
+      std::array<olc::vf2d, VERTICES> projected;
 
-      for (int i = 0; i < 8; i++)
+      for (int i = 0; i < VERTICES; i++)
       {
         // Start from original vertex
         Vec3 p = vertices[i];
