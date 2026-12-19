@@ -5,8 +5,11 @@
 
 #include "../../../commonlib/olcPixelGameEngine.h"
 
-constexpr int32_t VERTICES = 5;
-constexpr int32_t FACES = 5;
+constexpr int32_t VERTICES = 8;
+constexpr int32_t FACES = 6;
+constexpr float MIN_SCALE = 0.5f;
+constexpr float MAX_SCALE = 3.0f;
+constexpr float SCALE_STEP = 0.1f;
 
 // -------------------------
 // 3D Vector
@@ -18,39 +21,52 @@ struct Vec3
 };
 
 // -------------------------
-// Pyramid
+// Cube
 // -------------------------
 
-class Pyramid : public olc::PixelGameEngine
+class Cube : public olc::PixelGameEngine
 {
   private:
-    struct Face
-    {
-      std::array<int, 4> vertices;
-      int vertexCount;
-    };
-
     // Original vertices
-    std::array<Vec3, VERTICES> vertices = {{{0, 1, 0},      // Peak
-                                            {-1, -1, -1},   // Bottom left
-                                            {1, -1, -1},    // Bottom right
-                                            {1, -1, 1},     // Back right
-                                            {-1, -1, 1}}};  // Back left
+    std::array<Vec3, VERTICES> vertices = {{{-1, -1, -1},
+                                            {1, -1, -1},
+                                            {1, 1, -1},
+                                            {-1, 1, -1},
+                                            {-1, -1, 1},
+                                            {1, -1, 1},
+                                            {1, 1, 1},
+                                            {-1, 1, 1}}};
 
-    // Pyramid faces (counter-clockwise, outward normals)
-    std::array<Face, FACES> faces = {{
-        {{0, 2, 1, -1}, 3},  // Front face
-        {{0, 3, 2, -1}, 3},  // Right face
-        {{0, 4, 3, -1}, 3},  // Back face
-        {{0, 1, 4, -1}, 3},  // Left face
-        {{1, 2, 3, 4}, 4}    // Base
+    // Cube faces (counter-clockwise, outward normals)
+    std::array<std::array<int, 4>, FACES> faces = {{
+        {{0, 3, 2, 1}},  // Front
+        {{4, 5, 6, 7}},  // Back
+        {{0, 4, 7, 3}},  // Left
+        {{1, 2, 6, 5}},  // Right
+        {{0, 1, 5, 4}},  // Bottom
+        {{3, 7, 6, 2}}   // Top
     }};
 
     float angleX = 0.0f;
     float angleY = 0.0f;
+    float scale = 1.0f;
 
     int lastMouseX = 0;
     int lastMouseY = 0;
+
+    void UpdateScaleFromMouseWheel()
+    {
+      const int wheelDelta = GetMouseWheel();
+
+      if (wheelDelta > 0)
+      {
+        scale = scale + SCALE_STEP > MAX_SCALE ? MAX_SCALE : scale + SCALE_STEP;
+      }
+      else if (wheelDelta < 0)
+      {
+        scale = scale - SCALE_STEP < MIN_SCALE ? MIN_SCALE : scale - SCALE_STEP;
+      }
+    }
 
     // -------------------------
     // Vector operations
@@ -125,9 +141,9 @@ class Pyramid : public olc::PixelGameEngine
     }
 
   public:
-    Pyramid()
+    Cube()
     {
-      sAppName = "3D Pyramid - Back Face Culling";
+      sAppName = "3D Cube - Back Face Culling";
     }
 
     bool OnUserCreate() override
@@ -159,6 +175,8 @@ class Pyramid : public olc::PixelGameEngine
         lastMouseY = GetMouseY();
       }
 
+      UpdateScaleFromMouseWheel();
+
       // -------------------------
       // Transform vertices
       // -------------------------
@@ -171,11 +189,15 @@ class Pyramid : public olc::PixelGameEngine
         // Start from original vertex
         Vec3 p = vertices[i];
 
+        p.x *= scale;
+        p.y *= scale;
+        p.z *= scale;
+
         // Apply rotations
         p = RotateX(p, angleX);
         p = RotateY(p, angleY);
 
-        // Translate pyramid away from camera
+        // Translate cube away from camera
         p.z += 5.0f;
 
         transformed[i] = p;
@@ -190,29 +212,22 @@ class Pyramid : public olc::PixelGameEngine
 
       for (const auto &face : faces)
       {
-        Vec3 a = transformed[face.vertices[0]];
-        Vec3 b = transformed[face.vertices[1]];
-        Vec3 c = transformed[face.vertices[2]];
+        Vec3 a = transformed[face[0]];
+        Vec3 b = transformed[face[1]];
+        Vec3 c = transformed[face[2]];
+        Vec3 d = transformed[face[3]];
 
         // Calculate face center
-        Vec3 center = {0.0f, 0.0f, 0.0f};
-        for (int i = 0; i < face.vertexCount; i++)
-        {
-          Vec3 vertex = transformed[face.vertices[i]];
-          center.x += vertex.x;
-          center.y += vertex.y;
-          center.z += vertex.z;
-        }
-        center.x /= face.vertexCount;
-        center.y /= face.vertexCount;
-        center.z /= face.vertexCount;
+        Vec3 center = {(a.x + b.x + c.x + d.x) / 4.0f, (a.y + b.y + c.y + d.y) / 4.0f,
+                       (a.z + b.z + c.z + d.z) / 4.0f};
 
         if (IsFaceVisible(a, b, c, center))
         {
-          for (int i = 0; i < face.vertexCount; i++)
+          // Draw the four edges
+          for (int i = 0; i < 4; i++)
           {
-            int current = face.vertices[i];
-            int next = face.vertices[(i + 1) % face.vertexCount];
+            int current = face[i];
+            int next = face[(i + 1) % 4];
 
             DrawLine(projected[current], projected[next], olc::WHITE);
           }
@@ -229,9 +244,9 @@ class Pyramid : public olc::PixelGameEngine
 
 int main()
 {
-  Pyramid pyramid;
+  Cube cube;
 
-  if (pyramid.Construct(800, 600, 1, 1)) pyramid.Start();
+  if (cube.Construct(800, 600, 1, 1)) cube.Start();
 
   return 0;
 }
